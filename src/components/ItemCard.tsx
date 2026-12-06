@@ -1,12 +1,13 @@
 import { Link, useLocation } from 'react-router-dom'
 import type { Item } from '@/types/minecraft'
+import FavoriteButton from './FavoriteButton'
 import ItemImage from './ItemImage'
 
 export default function ItemCard({ item }: { item: Item }) {
   const { search } = useLocation()
 
   return (
-    <li>
+    <li className="relative">
       <Link
         to={`/items/${item.id}`}
         state={{ from: search }}
@@ -20,6 +21,8 @@ export default function ItemCard({ item }: { item: Item }) {
           {item.stackSize === 1 ? 'Não empilha' : `Empilha até ${item.stackSize}`}
         </p>
       </Link>
+      {/* Fora do Link: um botão dentro de uma ligação não é HTML válido */}
+      <FavoriteButton itemId={item.id} className="absolute right-2 top-2" />
     </li>
   )
 }

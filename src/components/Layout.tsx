@@ -1,13 +1,19 @@
-import { NavLink, Outlet } from 'react-router-dom'
+import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import { useFavorites } from '@/store/favorites'
+import ErrorBoundary from './ErrorBoundary'
 import ItemImage from './ItemImage'
 
 const links = [
   { to: '/', label: 'Início' },
   { to: '/items', label: 'Itens' },
+  { to: '/favorites', label: 'Favoritos' },
   { to: '/about', label: 'Sobre' },
 ]
 
 export default function Layout() {
+  const { pathname } = useLocation()
+  const favoritesCount = useFavorites((s) => s.ids.length)
+
   return (
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-10 border-b border-white/10 bg-ink/70 backdrop-blur-md">
@@ -28,12 +34,17 @@ export default function Layout() {
               }
             >
               {l.label}
+              {l.to === '/favorites' && favoritesCount > 0 && (
+                <span className="ml-2 rounded-full bg-gold/20 px-2 py-0.5 text-xs text-gold">{favoritesCount}</span>
+              )}
             </NavLink>
           ))}
         </nav>
       </header>
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
-        <Outlet />
+        <ErrorBoundary key={pathname}>
+          <Outlet />
+        </ErrorBoundary>
       </main>
       <footer className="border-t border-white/10 py-5 text-center text-xs text-stone">
         Projeto académico · Não afiliado à Mojang ou à Microsoft

@@ -1,5 +1,6 @@
 import { Link, useLocation, useParams } from 'react-router-dom'
 import ErrorState from '@/components/ErrorState'
+import FavoriteButton from '@/components/FavoriteButton'
 import ItemImage from '@/components/ItemImage'
 import Loading from '@/components/Loading'
 import RecipeView from '@/components/RecipeView'
@@ -41,6 +42,7 @@ export default function ItemDetail() {
         <div>
           <h1 className="text-xl">{item.displayName}</h1>
           <p className="text-stone">ID: {item.id} · Nome técnico: {item.name} · Stack máx.: {item.stackSize} (unidades por slot)</p>
+          <FavoriteButton itemId={item.id} showLabel className="mt-2 flex items-center" />
         </div>
       </header>
 
