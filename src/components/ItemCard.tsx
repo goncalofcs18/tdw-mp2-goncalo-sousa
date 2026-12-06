@@ -10,7 +10,7 @@ export default function ItemCard({ item }: { item: Item }) {
       <Link
         to={`/items/${item.id}`}
         state={{ from: search }}
-        className="block rounded border-2 border-stone/40 bg-obsidian p-3 text-center hover:border-grass"
+        className="mc-panel block p-3 text-center hover:border-grass"
       >
         <ItemImage name={item.name} className="mx-auto h-12 w-12" />
         <p className="mt-2 text-sm">{item.displayName}</p>

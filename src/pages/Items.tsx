@@ -28,7 +28,7 @@ export default function Items() {
 
   return (
     <section>
-      <h1 className="mb-4 text-2xl font-bold">Itens</h1>
+      <h1 className="mb-4 text-lg">Itens</h1>
       <ItemFilters query={query} onChange={update} />
 
       {isPending && <Loading />}

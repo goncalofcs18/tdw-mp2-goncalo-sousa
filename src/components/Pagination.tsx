@@ -4,7 +4,7 @@ interface Props {
   onPageChange: (page: number) => void
 }
 
-const btn = 'rounded border-2 border-stone/40 px-3 py-1 enabled:hover:border-grass disabled:opacity-40'
+const btn = 'mc-btn'
 
 export default function Pagination({ page, totalPages, onPageChange }: Props) {
   return (
@@ -12,7 +12,7 @@ export default function Pagination({ page, totalPages, onPageChange }: Props) {
       <button className={btn} disabled={page <= 1} onClick={() => onPageChange(page - 1)}>
         Anterior
       </button>
-      <span className="text-sm">Página {page} de {totalPages}</span>
+      <span className="text-xs">Página {page} de {totalPages}</span>
       <button className={btn} disabled={page >= totalPages} onClick={() => onPageChange(page + 1)}>
         Seguinte
       </button>

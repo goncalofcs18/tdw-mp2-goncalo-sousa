@@ -10,7 +10,7 @@ interface Props {
 function Slot({ id, itemsById }: { id: number | null; itemsById: Map<number, Item> }) {
   const item = id === null ? undefined : itemsById.get(id)
   return (
-    <div className="flex h-14 w-14 items-center justify-center border-2 border-stone/40 bg-night">
+    <div className="flex h-14 w-14 items-center justify-center border-2 border-black bg-stone-700/60">
       {item && (
         <Link to={`/items/${item.id}`} title={item.displayName}>
           <ItemImage name={item.name} className="h-10 w-10" />
@@ -26,7 +26,7 @@ export default function RecipeView({ recipe, itemsById }: Props) {
   const grid: (number | null)[][] = recipe.inShape ?? chunk(recipe.ingredients ?? [])
 
   return (
-    <div className="flex items-center gap-4 rounded border-2 border-stone/40 bg-obsidian p-3">
+    <div className="mc-panel flex items-center gap-4 p-3">
       <div className="grid gap-1" style={{ gridTemplateColumns: `repeat(${Math.max(...grid.map((r) => r.length))}, auto)` }}>
         {grid.flat().map((id, i) => (
           <Slot key={i} id={id} itemsById={itemsById} />

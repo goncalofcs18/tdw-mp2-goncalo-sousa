@@ -27,7 +27,7 @@ export default function ItemDetail() {
   if (!item) {
     return (
       <div className="space-y-3">
-        <h1 className="text-2xl font-bold">Item não encontrado</h1>
+        <h1 className="text-lg">Item não encontrado</h1>
         {back}
       </div>
     )
@@ -39,7 +39,7 @@ export default function ItemDetail() {
       <header className="flex items-center gap-4">
         <ItemImage name={item.name} className="h-24 w-24" />
         <div>
-          <h1 className="text-3xl font-bold">{item.displayName}</h1>
+          <h1 className="text-xl">{item.displayName}</h1>
           <p className="text-stone">ID: {item.id} · Nome técnico: {item.name} · Stack: {item.stackSize}</p>
         </div>
       </header>
@@ -49,7 +49,7 @@ export default function ItemDetail() {
       {recipes.data && (
         <>
           <section>
-            <h2 className="mb-3 text-xl font-bold text-grass">Como fazer</h2>
+            <h2 className="mb-3 text-sm text-grass">Como fazer</h2>
             {recipesFor(recipes.data, item.id).length === 0 ? (
               <p className="text-stone">Este item não tem receita de crafting.</p>
             ) : (
@@ -75,14 +75,14 @@ function UsedIn({ itemId, data, itemsById }: { itemId: number; data: RecipesByRe
 
   return (
     <section>
-      <h2 className="mb-3 text-xl font-bold text-grass">Usado em</h2>
+      <h2 className="mb-3 text-sm text-grass">Usado em</h2>
       {used.length === 0 ? (
         <p className="text-stone">Não é ingrediente de nenhuma receita.</p>
       ) : (
         <ul className="flex flex-wrap gap-2">
           {used.map((i) => (
             <li key={i.id}>
-              <Link to={`/items/${i.id}`} className="flex items-center gap-2 rounded border-2 border-stone/40 bg-obsidian px-2 py-1 hover:border-grass">
+              <Link to={`/items/${i.id}`} className="mc-panel flex items-center gap-2 px-2 py-1 hover:border-grass">
                 <ItemImage name={i.name} className="h-6 w-6" />
                 <span className="text-sm">{i.displayName}</span>
               </Link>

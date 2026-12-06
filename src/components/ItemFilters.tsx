@@ -5,7 +5,7 @@ interface Props {
   onChange: (changes: Partial<ItemQuery>) => void
 }
 
-const field = 'rounded border-2 border-stone/40 bg-night px-2 py-1 text-stone-100'
+const field = 'mc-field'
 
 export default function ItemFilters({ query, onChange }: Props) {
   return (
@@ -16,7 +16,7 @@ export default function ItemFilters({ query, onChange }: Props) {
         onChange={(e) => onChange({ q: e.target.value })}
         placeholder="Pesquisar item…"
         aria-label="Pesquisar item"
-        className={`${field} flex-1 min-w-48`}
+        className={`${field} min-w-48 flex-1`}
       />
       <select
         value={query.stack}
