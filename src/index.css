@@ -1,0 +1,13 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-grass: #5d9b3a;
+  --color-dirt: #7a5230;
+  --color-stone: #8b8b8b;
+  --color-obsidian: #1b1230;
+  --color-night: #1a1a1a;
+}
+
+body {
+  @apply bg-night text-stone-100 antialiased;
+}
