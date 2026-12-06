@@ -1,4 +1,4 @@
-import type { Item } from '@/types/minecraft'
+import type { Item, RecipesByResult } from '@/types/minecraft'
 
 export const GAME_VERSION = '1.20.2'
 
@@ -18,3 +18,5 @@ export const fetchItems = () => getJson<Item[]>('items')
 
 export const blockImageUrl = (name: string) =>
   `https://cdn.jsdelivr.net/gh/PrismarineJS/minecraft-assets@master/data/${GAME_VERSION}/blocks/${name}.png`
+
+export const fetchRecipes = () => getJson<RecipesByResult>('recipes')
