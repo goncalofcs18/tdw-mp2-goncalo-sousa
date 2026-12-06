@@ -15,3 +15,6 @@ async function getJson<T>(file: string): Promise<T> {
 }
 
 export const fetchItems = () => getJson<Item[]>('items')
+
+export const blockImageUrl = (name: string) =>
+  `https://cdn.jsdelivr.net/gh/PrismarineJS/minecraft-assets@master/data/${GAME_VERSION}/blocks/${name}.png`
