@@ -1,31 +1,31 @@
 import { useState } from 'react'
-import { blockImageUrl, itemImageUrl } from '@/api/minecraft'
+import { imageCandidates } from '@/api/minecraft'
 
 interface Props {
   name: string
   className?: string
 }
 
-// Alguns itens só têm textura na pasta de blocos; se nenhuma existir mostra "?"
-export default function ItemImage({ name, className = 'h-12 w-12' }: Props) {
-  const [src, setSrc] = useState(itemImageUrl(name))
-  const [failed, setFailed] = useState(false)
+// Tenta cada textura candidata por ordem; se nenhuma existir mostra "?"
+function Texture({ name, className = 'h-12 w-12' }: Props) {
+  const candidates = imageCandidates(name)
+  const [attempt, setAttempt] = useState(0)
 
-  const handleError = () => {
-    if (src === itemImageUrl(name)) setSrc(blockImageUrl(name))
-    else setFailed(true)
-  }
-
-  if (failed) {
+  if (attempt >= candidates.length) {
     return <div className={`flex items-center justify-center text-2xl text-stone ${className}`}>?</div>
   }
   return (
     <img
-      src={src}
+      src={candidates[attempt]}
       alt=""
       loading="lazy"
-      onError={handleError}
+      onError={() => setAttempt(attempt + 1)}
       className={`[image-rendering:pixelated] ${className}`}
     />
   )
+}
+
+// key={name} reinicia as tentativas quando o mesmo componente passa a mostrar outro item
+export default function ItemImage(props: Props) {
+  return <Texture key={props.name} {...props} />
 }

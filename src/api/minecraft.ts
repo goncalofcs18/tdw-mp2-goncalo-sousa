@@ -16,7 +16,14 @@ async function getJson<T>(file: string): Promise<T> {
 
 export const fetchItems = () => getJson<Item[]>('items')
 
-export const blockImageUrl = (name: string) =>
-  `https://cdn.jsdelivr.net/gh/PrismarineJS/minecraft-assets@master/data/${GAME_VERSION}/blocks/${name}.png`
+const blockImageUrl = (file: string) =>
+  `https://cdn.jsdelivr.net/gh/PrismarineJS/minecraft-assets@master/data/${GAME_VERSION}/blocks/${file}.png`
+
+// Texturas por ordem de preferência: item, bloco e variantes de bloco com sufixo
+export const imageCandidates = (name: string) => [
+  itemImageUrl(name),
+  blockImageUrl(name),
+  ...['front', 'side', 'top'].map((suffix) => blockImageUrl(`${name}_${suffix}`)),
+]
 
 export const fetchRecipes = () => getJson<RecipesByResult>('recipes')
