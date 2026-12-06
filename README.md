@@ -1,32 +1,74 @@
-# React + TypeScript + Vite
+# Minecraft Codex
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Enciclopédia de crafting do Minecraft (versão 1.20.2). Pesquisa os 1254 itens do jogo, vê como se fazem e descobre onde são usados.
 
-Currently, two official plugins are available:
+**Aplicação publicada:** https://tdw-mp2-goncalo-sousa.netlify.app/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Projeto desenvolvido no Mini Projeto 2 (Módulo 2A) de Tecnologias e Desenvolvimento Web, por Gonçalo Sousa.
 
-## React Compiler
+## Funcionalidades
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Listagem de itens** com pesquisa por nome, filtro por tamanho de stack, ordenação e paginação. Todos os filtros ficam guardados no URL, por isso qualquer pesquisa pode ser partilhada como link (por exemplo, `/items?q=sword&sort=name-desc`).
+- **Detalhe do item** com as propriedades, as receitas de crafting que o produzem (em grelha) e os itens onde é usado como ingrediente.
+- **Favoritos** guardados no browser (`localStorage`), com página própria e contador na navbar.
+- **Estados de loading e de erro** em todas as páginas que obtêm dados, e um error boundary para erros inesperados.
+- **Navegação** com React Router, página 404 e página estática "Sobre".
+- **Tema Minecraft:** fundo ilustrado, fonte pixel e painéis translúcidos.
 
-## Expanding the Oxlint configuration
+## Tecnologias
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+- React 19 + TypeScript, com Vite
+- React Router (navegação)
+- TanStack Query (dados da API)
+- Zustand (estado do browser: favoritos)
+- Tailwind CSS v4 (estilos e tokens do tema)
+- Netlify (deploy automático a cada push para `main`)
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## Fontes de dados
+
+- [PrismarineJS/minecraft-data](https://github.com/PrismarineJS/minecraft-data): itens e receitas.
+- [PrismarineJS/minecraft-assets](https://github.com/PrismarineJS/minecraft-assets): texturas dos itens.
+
+Não é necessária nenhuma chave de API.
+
+## Como correr localmente
+
+Requer Node.js 20.19 ou superior (ou 22.12 ou superior).
+
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+A aplicação fica disponível em http://localhost:5173.
+
+Outros comandos:
+
+```bash
+npm run build     # build de produção (verifica os tipos e gera dist/)
+npm run preview   # serve o build de produção localmente
+npm run lint      # análise estática com oxlint
+```
+
+## Estrutura do projeto
+
+```
+src/
+├── api/          acesso aos dados (fetch dos JSON)
+├── components/   componentes reutilizáveis (cartões, filtros, paginação, layout…)
+├── hooks/        hooks do TanStack Query (itens, receitas, texturas)
+├── pages/        uma página por rota
+├── store/        estado do browser com Zustand (favoritos)
+├── types/        tipos TypeScript
+└── utils/        lógica pura (filtro, ordenação e paginação; receitas)
+```
+
+## Decisões de arquitetura
+
+O estado está separado por tipo:
+
+- **Dados do servidor** → TanStack Query (`staleTime` infinito, porque os dados são estáticos).
+- **Filtros, ordenação e página** → URL (`useSearchParams`).
+- **Estado do browser** → Zustand com persistência.
+
+O ficheiro `public/_redirects` faz com que o Netlify sirva a aplicação em qualquer rota, o que é necessário para os links partilháveis funcionarem quando abertos diretamente.
