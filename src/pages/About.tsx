@@ -44,11 +44,6 @@ export default function About() {
           ))}
         </ul>
       </section>
-
-      <p className="text-xs text-stone">
-        Minecraft é uma marca da Mojang Studios. A ilustração de fundo é arte do Minecraft © Mojang Studios. Este projeto
-        é académico e não é afiliado à Mojang nem à Microsoft.
-      </p>
     </article>
   )
 }

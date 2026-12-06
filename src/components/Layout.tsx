@@ -46,9 +46,6 @@ export default function Layout() {
           <Outlet />
         </ErrorBoundary>
       </main>
-      <footer className="border-t border-white/10 py-5 text-center text-xs text-stone">
-        Projeto académico · Não afiliado à Mojang ou à Microsoft
-      </footer>
     </div>
   )
 }
