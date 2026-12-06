@@ -10,11 +10,15 @@ export default function ItemCard({ item }: { item: Item }) {
       <Link
         to={`/items/${item.id}`}
         state={{ from: search }}
-        className="mc-panel block p-3 text-center hover:border-grass"
+        className="panel group block p-3 text-center transition hover:-translate-y-1 hover:border-grass/60 hover:shadow-grass/20"
       >
-        <ItemImage name={item.name} className="mx-auto h-12 w-12" />
-        <p className="mt-2 text-sm">{item.displayName}</p>
-        <p className="text-xs text-stone">Stack: {item.stackSize}</p>
+        <div className="mx-auto mb-2 flex h-16 w-16 items-center justify-center rounded-lg bg-black/30 transition group-hover:bg-grass/10">
+          <ItemImage name={item.name} className="h-12 w-12" />
+        </div>
+        <p className="text-sm font-medium">{item.displayName}</p>
+        <p className="text-xs text-stone" title="Quantidade máxima por slot do inventário">
+          {item.stackSize === 1 ? 'Não empilha' : `Empilha até ${item.stackSize}`}
+        </p>
       </Link>
     </li>
   )

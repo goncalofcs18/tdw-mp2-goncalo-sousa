@@ -40,7 +40,7 @@ export default function ItemDetail() {
         <ItemImage name={item.name} className="h-24 w-24" />
         <div>
           <h1 className="text-xl">{item.displayName}</h1>
-          <p className="text-stone">ID: {item.id} · Nome técnico: {item.name} · Stack: {item.stackSize}</p>
+          <p className="text-stone">ID: {item.id} · Nome técnico: {item.name} · Stack máx.: {item.stackSize} (unidades por slot)</p>
         </div>
       </header>
 
@@ -82,7 +82,7 @@ function UsedIn({ itemId, data, itemsById }: { itemId: number; data: RecipesByRe
         <ul className="flex flex-wrap gap-2">
           {used.map((i) => (
             <li key={i.id}>
-              <Link to={`/items/${i.id}`} className="mc-panel flex items-center gap-2 px-2 py-1 hover:border-grass">
+              <Link to={`/items/${i.id}`} className="panel flex items-center gap-2 px-2 py-1 hover:border-grass">
                 <ItemImage name={i.name} className="h-6 w-6" />
                 <span className="text-sm">{i.displayName}</span>
               </Link>
