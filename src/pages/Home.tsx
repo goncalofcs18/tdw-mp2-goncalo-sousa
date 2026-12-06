@@ -14,7 +14,6 @@ export default function Home() {
     <div className="space-y-10">
       <section className="relative overflow-hidden rounded-2xl border border-white/10 shadow-2xl shadow-black/40">
         <div className="sky px-6 pb-24 pt-14 text-center sm:pt-20">
-          <div className="absolute right-8 top-8 h-12 w-12 bg-yellow-100 shadow-[0_0_60px_10px_rgb(254_249_195/0.35)]" aria-hidden />
           <h1 className="bg-gradient-to-r from-green-300 to-yellow-200 bg-clip-text text-2xl text-transparent sm:text-4xl">
             Minecraft Codex
           </h1>

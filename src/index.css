@@ -12,13 +12,12 @@
 @layer base {
   body {
     @apply bg-ink text-slate-100 antialiased;
-    /* Brilhos coloridos + grelha de píxeis subtil, fixos ao fundo da janela */
+    /* Ilustração de floresta fixa ao fundo, escurecida para o texto ler bem */
     background-image:
-      radial-gradient(ellipse 80% 50% at 15% -10%, rgb(93 187 99 / 0.2), transparent),
-      radial-gradient(ellipse 60% 45% at 95% 0%, rgb(124 92 255 / 0.2), transparent),
-      linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px);
-    background-size: auto, auto, 32px 32px, 32px 32px;
+      linear-gradient(rgb(10 15 30 / 0.5), rgb(10 15 30 / 0.78)),
+      url('/bg-forest.webp');
+    background-size: cover;
+    background-position: center;
     background-attachment: fixed;
   }
 
@@ -32,7 +31,7 @@
 
 @layer components {
   .panel {
-    @apply rounded-xl border border-white/10 bg-white/5 shadow-lg shadow-black/30 backdrop-blur;
+    @apply rounded-xl border border-white/15 bg-ink/60 shadow-lg shadow-black/30 backdrop-blur-md;
   }
 
   .btn {
@@ -44,20 +43,12 @@
   }
 
   .field {
-    @apply rounded-lg border border-white/15 bg-black/30 px-3 py-2 text-slate-100 outline-none transition focus:border-grass focus:ring-2 focus:ring-grass/30;
+    @apply rounded-lg border border-white/15 bg-black/40 px-3 py-2 text-slate-100 outline-none transition focus:border-grass focus:ring-2 focus:ring-grass/30;
   }
 
-  /* Céu estrelado e chão de relva/terra desenhados só com CSS */
+  /* Véu sobre a ilustração e chão de relva/terra desenhados só com CSS */
   .sky {
-    background:
-      radial-gradient(1.5px 1.5px at 12% 22%, #fff, transparent),
-      radial-gradient(1.5px 1.5px at 28% 62%, #fff, transparent),
-      radial-gradient(2px 2px at 47% 18%, #fff, transparent),
-      radial-gradient(1.5px 1.5px at 63% 48%, #fff, transparent),
-      radial-gradient(2px 2px at 78% 28%, #fff, transparent),
-      radial-gradient(1.5px 1.5px at 90% 66%, #fff, transparent),
-      radial-gradient(1.5px 1.5px at 6% 78%, #fff, transparent),
-      linear-gradient(to bottom, #0b1230, #1b2a5c 60%, #3b3f8f);
+    background: linear-gradient(to bottom, rgb(10 15 30 / 0.1), rgb(10 15 30 / 0.55));
   }
 
   .ground {
