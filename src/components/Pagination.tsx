@@ -4,7 +4,7 @@ interface Props {
   onPageChange: (page: number) => void
 }
 
-const btn = 'mc-btn'
+const btn = 'btn'
 
 export default function Pagination({ page, totalPages, onPageChange }: Props) {
   return (

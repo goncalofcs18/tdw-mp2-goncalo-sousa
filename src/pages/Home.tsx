@@ -12,14 +12,20 @@ export default function Home() {
 
   return (
     <div className="space-y-10">
-      <section className="mc-panel space-y-4 p-6 text-center sm:p-10">
-        <h1 className="text-xl text-grass sm:text-2xl">Minecraft Codex</h1>
-        <p className="mx-auto max-w-xl text-stone-300">
-          A enciclopédia de crafting do Minecraft. Pesquisa qualquer item, vê como se faz e descobre onde é usado.
-        </p>
-        <Link to="/items" className="mc-btn mc-btn-green font-pixel text-xs">
-          Explorar itens
-        </Link>
+      <section className="relative overflow-hidden rounded-2xl border border-white/10 shadow-2xl shadow-black/40">
+        <div className="sky px-6 pb-24 pt-14 text-center sm:pt-20">
+          <div className="absolute right-8 top-8 h-12 w-12 bg-yellow-100 shadow-[0_0_60px_10px_rgb(254_249_195/0.35)]" aria-hidden />
+          <h1 className="bg-gradient-to-r from-green-300 to-yellow-200 bg-clip-text text-2xl text-transparent sm:text-4xl">
+            Minecraft Codex
+          </h1>
+          <p className="mx-auto mt-5 max-w-xl text-slate-200">
+            A enciclopédia de crafting do Minecraft. Pesquisa qualquer item, vê como se faz e descobre onde é usado.
+          </p>
+          <Link to="/items" className="btn btn-primary mt-7 px-6 py-3">
+            Explorar itens
+          </Link>
+        </div>
+        <div className="ground absolute inset-x-0 bottom-0" aria-hidden />
       </section>
 
       <section>

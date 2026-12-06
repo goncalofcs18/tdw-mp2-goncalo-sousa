@@ -4,7 +4,7 @@ const stack = ['React 19 + TypeScript', 'Vite', 'React Router', 'TanStack Query'
 
 export default function About() {
   return (
-    <article className="mc-panel max-w-3xl space-y-6 p-6">
+    <article className="panel max-w-3xl space-y-6 p-6">
       <h1 className="text-lg text-grass">Sobre o projeto</h1>
 
       <section className="space-y-2">
@@ -38,7 +38,7 @@ export default function About() {
         <h2 className="text-sm text-gold">Tecnologias</h2>
         <ul className="flex flex-wrap gap-2">
           {stack.map((s) => (
-            <li key={s} className="border-2 border-black bg-stone-700/60 px-2 py-1 text-sm">
+            <li key={s} className="rounded-md border border-white/10 bg-black/30 px-2 py-1 text-sm">
               {s}
             </li>
           ))}

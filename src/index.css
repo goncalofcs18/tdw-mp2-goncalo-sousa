@@ -2,23 +2,24 @@
 
 @theme {
   --font-pixel: 'Press Start 2P', monospace;
-  --color-grass: #5d9b3a;
+  --color-grass: #5dbb63;
   --color-dirt: #7a5230;
-  --color-stone: #8b8b8b;
-  --color-obsidian: #1b1230;
-  --color-night: #1a1a1a;
-  --color-gold: #fcc419;
+  --color-stone: #8d96a8;
+  --color-ink: #0a0f1e;
+  --color-gold: #ffd166;
 }
 
 @layer base {
   body {
-    @apply text-stone-100 antialiased;
-    background-color: #1a1a1a;
+    @apply bg-ink text-slate-100 antialiased;
+    /* Brilhos coloridos + grelha de píxeis subtil, fixos ao fundo da janela */
     background-image:
-      linear-gradient(45deg, #202020 25%, transparent 25%, transparent 75%, #202020 75%),
-      linear-gradient(45deg, #202020 25%, transparent 25%, transparent 75%, #202020 75%);
-    background-size: 32px 32px;
-    background-position: 0 0, 16px 16px;
+      radial-gradient(ellipse 80% 50% at 15% -10%, rgb(93 187 99 / 0.2), transparent),
+      radial-gradient(ellipse 60% 45% at 95% 0%, rgb(124 92 255 / 0.2), transparent),
+      linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+    background-size: auto, auto, 32px 32px, 32px 32px;
+    background-attachment: fixed;
   }
 
   h1,
@@ -29,30 +30,40 @@
   }
 }
 
-/* Componentes reutilizáveis com o aspeto "blocky" da interface do jogo */
 @layer components {
-  .mc-panel {
-    @apply border-4 border-black bg-obsidian;
-    box-shadow:
-      inset -4px -4px 0 rgb(0 0 0 / 0.45),
-      inset 4px 4px 0 rgb(255 255 255 / 0.1);
+  .panel {
+    @apply rounded-xl border border-white/10 bg-white/5 shadow-lg shadow-black/30 backdrop-blur;
   }
 
-  .mc-btn {
-    @apply inline-block border-4 border-black bg-stone-500 px-3 py-1 text-center text-white enabled:hover:bg-stone-400 disabled:opacity-40;
-    box-shadow:
-      inset -3px -3px 0 #373737,
-      inset 3px 3px 0 #b5b5b5;
+  .btn {
+    @apply inline-flex items-center justify-center rounded-lg border border-white/15 bg-white/10 px-4 py-2 text-sm font-medium text-white transition enabled:hover:-translate-y-0.5 enabled:hover:bg-white/20 disabled:opacity-40;
   }
 
-  .mc-btn-green {
-    @apply bg-grass enabled:hover:bg-green-500;
-    box-shadow:
-      inset -3px -3px 0 #2f5a1b,
-      inset 3px 3px 0 #9be06b;
+  .btn-primary {
+    @apply border-transparent bg-gradient-to-b from-green-400 to-green-600 font-semibold text-black shadow-lg shadow-green-500/25 enabled:hover:bg-gradient-to-b enabled:hover:from-green-300 enabled:hover:to-green-500;
   }
 
-  .mc-field {
-    @apply border-4 border-black bg-night px-2 py-1 text-stone-100 outline-none focus:border-grass;
+  .field {
+    @apply rounded-lg border border-white/15 bg-black/30 px-3 py-2 text-slate-100 outline-none transition focus:border-grass focus:ring-2 focus:ring-grass/30;
+  }
+
+  /* Céu estrelado e chão de relva/terra desenhados só com CSS */
+  .sky {
+    background:
+      radial-gradient(1.5px 1.5px at 12% 22%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 28% 62%, #fff, transparent),
+      radial-gradient(2px 2px at 47% 18%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 63% 48%, #fff, transparent),
+      radial-gradient(2px 2px at 78% 28%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 90% 66%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 6% 78%, #fff, transparent),
+      linear-gradient(to bottom, #0b1230, #1b2a5c 60%, #3b3f8f);
+  }
+
+  .ground {
+    height: 56px;
+    background:
+      linear-gradient(to bottom, #5dbb63 0 12px, #3f8f45 12px 16px, transparent 16px),
+      repeating-linear-gradient(90deg, #7a5230 0 16px, #6b4527 16px 32px);
   }
 }
